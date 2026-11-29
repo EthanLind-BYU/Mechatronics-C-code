@@ -63,7 +63,4 @@ void qrd_init(void)
 
 
     config_ad();    // Configure A/D
-
-
-    return 0;
 }
