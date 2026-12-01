@@ -1,7 +1,7 @@
 #include <xc.h>
 #ifndef QRD_H
 #define QRD_H
-#define THRESHOLD 2500
+#define THRESHOLD 2000
 #define QRDL ADC1BUF0 //pin2
 #define QRDR ADC1BUF4 //pin6
 #define QRDM ADC1BUF1 //pin3
