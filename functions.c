@@ -76,9 +76,21 @@ static void move(int leftDir, int rightDir, unsigned int steps)
     L_DC = PWM_PERIOD / 2;   // 50% duty = start stepping
     R_DC = PWM_PERIOD / 2;
 
-    while (!moveDone) { }    // wait for the interrupt to finish the move (it stops both motors)
+    while (!moveDone) { }    // wait for the interrupt to finish the move
 }
-
+static void side_move(int left, int right, unsigned int steps)
+{
+    L_MOTOR = PWM_PERIOD;
+    R_MOTOR = PWM_PERIOD;
+    if (!left){L_DC = 0;R_DC = R_MOTOR/2;}
+    if (!right){R_DC = 0;L_DC = L_MOTOR/2;}
+    _OC2IF = 0;
+    _OC2IE = 1;
+    stepsTaken = 0;
+    stepsToTake = steps;
+    moveDone = 0;
+    while (!moveDone) { }    // wait for the interrupt to finish the move
+}
 // Steps per inch = 200 / (pi * wheel diameter)
 // For a 3 5/8 wheel: 200 / (3.14159 * 3.625) = 17.56   <-- update when wheel is measured
 
@@ -143,13 +155,22 @@ void servo_angle(int angle)
 void turn_left(void)    // left wheel back, right wheel forward
 {
     accelerate(0,1,10000);
-    move(0, 1, 545);
+    move(0, 1, 350);
+}
+
+void turn_left_slow(void)
+{
+    side_move(0,1,900);
 }
 
 void turn_right(void)   // left wheel forward, right wheel back
 {
     accelerate(1,0,10000);
-    move(1, 0, 545);
+    move(1, 0, 605);
+}
+void turn_right_slow(void)
+{
+    side_move(1,0,850);
 }
 
 void turn_180(void) 
