@@ -35,7 +35,7 @@ void canyon_check(void)
     // }
 
 
-    if (FRONT_WALL == 1) {        // nothing ahead: drive straight
+    if (FRONT_WALL) {        // nothing ahead: drive straight
         LEFT_DIR = 1;            // turn_left/right leave these reversed
         RIGHT_DIR = 1;
         L_MOTOR = PWM_PERIOD;
@@ -43,12 +43,14 @@ void canyon_check(void)
         L_DC = PWM_PERIOD / 2;
         R_DC = PWM_PERIOD / 2;
     }
-    else if (LEFT_WALL == 1) {       // wall ahead, left open
-        drive_forward(5); // Move forward along left wall
-        turn_left();
+    else if (!RIGHT_WALL && !FRONT_WALL) {      // wall ahead, right open
+//        drive_forward(5); // Move forward along right wall
+//        turn_left();
+        turn_left_slow();
     }
-    else if (RIGHT_WALL == 1) {      // wall ahead, right open
-        drive_forward(5); // Move forward along right wall
-        turn_right();
+    else if (!LEFT_WALL && !FRONT_WALL) {       // wall ahead, left open
+//        drive_forward(5); // Move forward along left wall
+//        turn_right();
+        turn_right_slow();
     }
 }
