@@ -17,7 +17,7 @@ void canyon_init(void)
 void canyon_check(void)
 {
 
-    // // Check the state of the sensors
+    // Check the state of the sensors
     // if (FRONT_WALL == 0 && LEFT_WALL == 0) { // Front and left sensors triggered
     //     turn_right();
     // }
@@ -35,7 +35,7 @@ void canyon_check(void)
     // }
 
 
-    if (FRONT_WALL == 0) {        // nothing ahead: drive straight
+    if (FRONT_WALL == 1) {        // nothing ahead: drive straight
         LEFT_DIR = 1;            // turn_left/right leave these reversed
         RIGHT_DIR = 1;
         L_MOTOR = PWM_PERIOD;
@@ -43,11 +43,11 @@ void canyon_check(void)
         L_DC = PWM_PERIOD / 2;
         R_DC = PWM_PERIOD / 2;
     }
-    else if (LEFT_WALL == 0) {       // wall ahead, left open
+    else if (LEFT_WALL == 1) {       // wall ahead, left open
         drive_forward(5); // Move forward along left wall
         turn_left();
     }
-    else if (RIGHT_WALL == 0) {      // wall ahead, right open
+    else if (RIGHT_WALL == 1) {      // wall ahead, right open
         drive_forward(5); // Move forward along right wall
         turn_right();
     }
