@@ -65,10 +65,9 @@ int main(void)
     // OC1CON2 = 0x001F;
 
     // Initialize the state
-//    state = LOOKING_FOR_LINE;
+   state = LOOKING_FOR_LINE;
 //    state = LASER_POINTING;
-    state = LINE_FOLLOWING;
-//    state = CANYON;
+    // state = LINE_FOLLOWING;
 //    servo_angle(0);
 //    LASER = 0;
     accelerate(1,1,7500);//sets to forward and the a speed of 7500
@@ -77,7 +76,7 @@ int main(void)
     int qrdb = 0;
     int laser_sensor = 0;
 //    int laser_found = 0;
-    for (unsigned long i = 0; i < 300000; i++);
+//    for (unsigned long i = 0; i < 300000; i++); What is this for??
     int needed_angle = 0;
     int i = 0;
 
@@ -86,11 +85,12 @@ int main(void)
         switch (state){
 
             case LOOKING_FOR_LINE:
-                L_MOTOR = 7500;
-                R_MOTOR = 7500;
-                L_DC = L_MOTOR/2;
-                R_DC = R_MOTOR/2;
-                if (QRDL >= THRESHOLD && QRDR >= THRESHOLD && QRDM >= THRESHOLD)
+                // L_MOTOR = 7500;
+                // R_MOTOR = 7500;
+                // L_DC = L_MOTOR/2;
+                // R_DC = R_MOTOR/2;
+               line_follow_check();
+                if (QRDL > THRESHOLD && QRDR > THRESHOLD && QRDM > THRESHOLD)
                 {
                     drive_forward(1); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
@@ -102,46 +102,44 @@ int main(void)
             
             case LINE_FOLLOWING:
                line_follow_check();
-//               if (QRDB < 1500)
-//               {qrdb = 1;} 
-//
-               if (QRDL >= THRESHOLD && QRDM >= THRESHOLD && QRDR >= THRESHOLD) // checks for the end of the line 
-                   {
-                     state = CANYON;
-                   }
+               if (QRDB < 1500)
+               {qrdb = 1;}               
+              if (QRDL >= THRESHOLD && QRDM >= THRESHOLD && QRDR >= THRESHOLD) // checks for the end of the line 
+                  {
+                    state = CANYON;
+                  }
 //               if (BALL_SENSOR && !ball_recieved) {
 //                   pick_up_ball();
 //                   ball_recieved = 1;
 //               }
-//               if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped){
-//                   ball_drop(qrdb);
-//                   ball_dropped = 1;
-//               }
-//
-//               if (!LAND_SENSOR) // && ball_dropped)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
-//               {
-//                   R_DC = 0;
-//                   L_DC = 0;
-//                   drive_forward(10);
-//                   for (unsigned long i = 0; i < 10000; i++);
-//                   turn_right();
-//                   accelerate(0,0,7500);
-//                   drive_backward(110);
-//                   state = LASER_POINTING;
-//                   laser_sensor = LASER_DETECT;
-//                   
-//               }
+               if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped){
+                   ball_drop(qrdb);
+                   ball_dropped = 1;
+               }
+               if (!LAND_SENSOR) // && ball_dropped)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
+               {
+                   R_DC = 0;
+                   L_DC = 0;
+                   drive_forward(10);
+                   for (unsigned long i = 0; i < 10000; i++);
+                   turn_right();
+                   accelerate(0,0,7500);
+                   drive_backward(110);
+                   state = LASER_POINTING;
+                   laser_sensor = LASER_DETECT;
+                   
+               }
                break;
 
             case CANYON:
-                if (QRDL <= THRESHOLD && QRDM <= THRESHOLD && QRDR <= THRESHOLD && !LEFT_WALL) {// checks for the start of the line 
-                    drive_forward(1.5); // align the line from the qrd sensors to wheel "axle"
+                if (QRDL <= THRESHOLD && QRDM <= THRESHOLD && QRDR <= THRESHOLD && LEFT_WALL == 0) {// checks for the start of the line 
+                    drive_forward(12); // align the line from the qrd sensors to wheel "axle"
                     turn_right();
                     accelerate(1,1,5000); // set both wheels forward again
                     state = LINE_FOLLOWING;
                 }
-                else if (QRDL <= THRESHOLD && QRDM <= THRESHOLD && QRDR <= THRESHOLD && !RIGHT_WALL) {// checks for the start of the line 
-                    drive_forward(1.5); // align the line from the qrd sensors to wheel "axle"
+                else if (QRDL <= THRESHOLD && QRDM <= THRESHOLD && QRDR <= THRESHOLD && RIGHT_WALL == 0) {// checks for the start of the line 
+                    drive_forward(12); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
                     accelerate(1,1,5000); // set both wheels forward again
                     state = LINE_FOLLOWING;

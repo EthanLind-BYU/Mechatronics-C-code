@@ -38,10 +38,10 @@ void canyon_check(void)
     if (FRONT_WALL) {        // nothing ahead: drive straight
         LEFT_DIR = 1;            // turn_left/right leave these reversed
         RIGHT_DIR = 1;
-        L_MOTOR = PWM_PERIOD;
-        R_MOTOR = PWM_PERIOD;
-        L_DC = PWM_PERIOD / 2;
-        R_DC = PWM_PERIOD / 2;
+        L_MOTOR = 3000;
+        R_MOTOR = 3000;
+        L_DC = L_MOTOR / 2;
+        R_DC = R_MOTOR / 2;
     }
     else if (!RIGHT_WALL && !FRONT_WALL) {      // wall ahead, right open
 //        drive_forward(5); // Move forward along right wall

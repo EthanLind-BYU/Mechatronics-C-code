@@ -155,18 +155,18 @@ void servo_angle(int angle)
 void turn_left(void)    // left wheel back, right wheel forward
 {
     accelerate(0,1,10000);
-    move(0, 1, 350);
+    move(0, 1, 500);
 }
 
 void turn_left_slow(void)
 {
-    side_move(0,1,900);
+    side_move(0,1,800);
 }
 
 void turn_right(void)   // left wheel forward, right wheel back
 {
     accelerate(1,0,10000);
-    move(1, 0, 605);
+    move(1, 0, 500);
 }
 void turn_right_slow(void)
 {
