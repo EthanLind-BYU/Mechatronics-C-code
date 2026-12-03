@@ -16,7 +16,7 @@
 #define SERVO      OC1RS   // Servo Motor PWM on pin 14
 #define ANGLE      OC1R    // Servo Motor Angle
 #define LAND_SENSOR (_RB15 == 1)   // pin 18 for the outer sensor.
-
+#define CANYON_DETECTOR (_RB13 == 1) // pin 16 to ensure canyon for canyon mode
 
 // for the servo motors and angles, to get the 20ms suggestion for PWM, we would need a postscalor
 // so we can try to figure out how to get the postscaler to apply to just this, or make all of our other numbers smaller as well.
