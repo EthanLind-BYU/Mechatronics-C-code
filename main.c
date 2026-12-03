@@ -105,16 +105,16 @@ int main(void)
             case LINE_FOLLOWING:
                line_follow_check();
               if (QRDB < 1500){qrdb = 1;}               
-              if (QRDL >= THRESHOLD && QRDM >= THRESHOLD && QRDR >= THRESHOLD && !canyon_navigated) // checks for the end of the line 
+              if (QRDL >= THRESHOLD && QRDM >= THRESHOLD && QRDR >= THRESHOLD && !CANYON_DETECTOR) // checks for the end of the line 
                   {
                     state = CANYON;
                     canyon_navigated = 1;
                   }
-               if (SAMPLE_SCAN > 2300 && !ball_recieved) {
+               if (SAMPLE_SCAN > 2300 && !ball_recieved) 
+                   {
                    pick_up_ball();
                    ball_recieved = 1;
                    }
-               }
                if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped &&ball_recieved){
                    ball_drop(qrdb);
                    ball_dropped = 1;
