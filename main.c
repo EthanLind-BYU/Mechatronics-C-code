@@ -67,12 +67,13 @@ int main(void)
     // Initialize the state
    state = LOOKING_FOR_LINE;
 //    state = LASER_POINTING;
-    // state = LINE_FOLLOWING;
+//     state = LINE_FOLLOWING;
 //    servo_angle(0);
 //    LASER = 0;
     accelerate(1,1,7500);//sets to forward and the a speed of 7500
     static int ball_dropped = 0;
-//    static int ball_recieved = 0; // only used by the commented-out pick_up_ball code below
+    static int ball_recieved = 0;
+    static int canyon_navigated = 0;
     int qrdb = 0;
     int laser_sensor = 0;
 //    int laser_found = 0;
@@ -90,9 +91,10 @@ int main(void)
                 // L_DC = L_MOTOR/2;
                 // R_DC = R_MOTOR/2;
                line_follow_check();
-                if (QRDL > THRESHOLD && QRDR > THRESHOLD && QRDM > THRESHOLD)
+//                if (QRDL > THRESHOLD && QRDR > THRESHOLD && QRDM > THRESHOLD)
+               if (!LAND_SENSOR)
                 {
-                    drive_forward(1); // align the line from the qrd sensors to wheel "axle"
+                    drive_forward(10); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
                     accelerate(1,1,7500); // set both wheels forward again
                     state = LINE_FOLLOWING;
@@ -102,21 +104,22 @@ int main(void)
             
             case LINE_FOLLOWING:
                line_follow_check();
-               if (QRDB < 1500)
-               {qrdb = 1;}               
-              if (QRDL >= THRESHOLD && QRDM >= THRESHOLD && QRDR >= THRESHOLD) // checks for the end of the line 
+              if (QRDB < 1500){qrdb = 1;}               
+              if (QRDL >= THRESHOLD && QRDM >= THRESHOLD && QRDR >= THRESHOLD && !canyon_navigated) // checks for the end of the line 
                   {
                     state = CANYON;
+                    canyon_navigated = 1;
                   }
-//               if (BALL_SENSOR && !ball_recieved) {
-//                   pick_up_ball();
-//                   ball_recieved = 1;
-//               }
-               if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped){
+               if (SAMPLE_SCAN > 2300 && !ball_recieved) {
+                   pick_up_ball();
+                   ball_recieved = 1;
+                   }
+               }
+               if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped &&ball_recieved){
                    ball_drop(qrdb);
                    ball_dropped = 1;
                }
-               if (!LAND_SENSOR) // && ball_dropped)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
+               if (!LAND_SENSOR && ball_dropped && canyon_navigated)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
                {
                    R_DC = 0;
                    L_DC = 0;
