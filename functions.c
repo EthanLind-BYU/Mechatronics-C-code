@@ -181,14 +181,20 @@ void turn_180(void)
 void pick_up_ball(void)
 {
     int delay = 0;
+    drive_forward(15);
     turn_right();
-    drive_forward(5);
-    while (delay<65000)// wait for the ball to drop
+    drive_forward(60);
+    while (delay < 250)// wait for the ball to drop
     {
         delay++;
+        for (unsigned long i = 0; i < 1000; i++);
+
     }
-    drive_backward(5);
+    drive_backward(55);
     turn_left();
+    for (unsigned long i = 0; i < 32000; i++);
+    drive_forward(3);
+//    while(1){L_DC = 0; R_DC = 0;}
 }
 
 //void basic_mobility_milestone(void) {
