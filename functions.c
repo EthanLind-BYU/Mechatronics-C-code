@@ -16,6 +16,7 @@ void motors_init(void)
     _TRISB0 = 0;   // Pin 4,  OC2 PWM  Left STEP
     _TRISB1 = 0;   // Pin 5,  OC3 PWM  Right STEP
     _TRISA6 = 0;   // Pin 14, OC1 PWM  Servo PWM
+    
 
     // OC2 (left) and OC3 (right): edge-aligned PWM clocked from Fcy (4 MHz).
     // Each one is self-synced, so OCxRS (L_MOTOR / R_MOTOR) sets its own period.
@@ -35,6 +36,7 @@ void motors_init(void)
     ANGLE = 7250;
     
     _TRISB15 = 1;  // pin 18, final lander sensor
+    _TRISB13 = 1;  // pin 16, canyon start detector
 
     
 
@@ -80,8 +82,8 @@ static void move(int leftDir, int rightDir, unsigned int steps)
 }
 static void side_move(int left, int right, unsigned int steps)
 {
-    L_MOTOR = PWM_PERIOD;
-    R_MOTOR = PWM_PERIOD;
+    L_MOTOR = 3000;
+    R_MOTOR = 3000;
     if (!left){L_DC = 0;R_DC = R_MOTOR/2;}
     if (!right){R_DC = 0;L_DC = L_MOTOR/2;}
     _OC2IF = 0;
@@ -181,7 +183,7 @@ void turn_180(void)
 void pick_up_ball(void)
 {
     int delay = 0;
-    drive_forward(15);
+    drive_forward(25);
     turn_right();
     drive_forward(60);
     while (delay < 250)// wait for the ball to drop
@@ -215,7 +217,7 @@ void ball_drop(int qrdb){
         for (volatile long i = 0; i < 1000; i++);
             delay ++;
         }
-        servo_angle(6250);    
+        servo_angle(7500);    
 
 //        servo_angle = 6000 //in case we need to set it to be lower again for the purpose of the laser.
         turn_right();
@@ -229,7 +231,7 @@ void ball_drop(int qrdb){
 
             delay ++;
         }
-        servo_angle(6250);    
+        servo_angle(7500);    
         turn_left();
     }
     accelerate(1,1,0);
