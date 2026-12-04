@@ -94,8 +94,9 @@ int main(void)
 //                if (QRDL > THRESHOLD && QRDR > THRESHOLD && QRDM > THRESHOLD)
                if (!LAND_SENSOR)
                 {
-                    drive_forward(10); // align the line from the qrd sensors to wheel "axle"
+                    drive_forward(8); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
+//                   turn_left_slow(); // just testing this 
                     accelerate(1,1,7500); // set both wheels forward again
                     state = LINE_FOLLOWING;
                 }
@@ -104,34 +105,38 @@ int main(void)
             
             case LINE_FOLLOWING:
                line_follow_check();
-              if (QRDB < 1500){qrdb = 1;}               
-              if (QRDL >= THRESHOLD && QRDM >= THRESHOLD && QRDR >= THRESHOLD && !CANYON_DETECTOR) // checks for the end of the line 
+               if (QRDB < 1500){qrdb = 1;}               
+               if (QRDL >= THRESHOLD && QRDM >= THRESHOLD && QRDR >= THRESHOLD && !CANYON_DETECTOR) // checks for the end of the line 
                   {
                     state = CANYON;
                     canyon_navigated = 1;
                   }
+        
                if (SAMPLE_SCAN > 2300 && !ball_recieved) 
                    {
                    pick_up_ball();
                    ball_recieved = 1;
                    }
-               if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped &&ball_recieved){
-                   ball_drop(qrdb);
-                   ball_dropped = 1;
-               }
-               if (!LAND_SENSOR && ball_dropped && canyon_navigated)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
-               {
-                   R_DC = 0;
-                   L_DC = 0;
-                   drive_forward(10);
-                   for (unsigned long i = 0; i < 10000; i++);
-                   turn_right();
-                   accelerate(0,0,7500);
-                   drive_backward(110);
-                   state = LASER_POINTING;
-                   laser_sensor = LASER_DETECT;
-                   
-               }
+                if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped &&ball_recieved){
+                    ball_drop(qrdb);
+                    ball_dropped = 1;
+                }
+                if (!LAND_SENSOR && ball_dropped && canyon_navigated)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
+                {
+                    R_DC = 0;
+                    L_DC = 0;
+                    drive_forward(7);
+                    for (unsigned long i = 0; i < 30000; i++);
+                    for (unsigned long i = 0; i < 30000; i++);
+                    for (unsigned long i = 0; i < 30000; i++);
+
+                    turn_right();
+                    accelerate(0,0,7500);
+                    drive_backward(110);
+                    state = LASER_POINTING;
+                    laser_sensor = LASER_DETECT;
+                    
+                }
                break;
 
             case CANYON:
@@ -155,16 +160,17 @@ int main(void)
             case LASER_POINTING:
                 R_DC = 0;
                 L_DC = 0;                
-                while(i < 3000){
+                while(i < 3500){
                     ANGLE = ANGLE - 1;
                     if (LASER_DETECT > laser_sensor){
                         laser_sensor = LASER_DETECT;
                         needed_angle = ANGLE;
                     }
                     i = i+1;
-                    for (unsigned long i = 0; i < 75; i++);
+                    for (unsigned long i = 0; i < 150; i++);
                 }
-                servo_angle(needed_angle-500);
+//                servo_angle(needed_angle);
+                servo_angle(6100);
                 LASER = 1;
                 state = IDLE;
 
