@@ -157,7 +157,7 @@ void servo_angle(int angle)
 void turn_left(void)    // left wheel back, right wheel forward
 {
     accelerate(0,1,10000);
-    move(0, 1, 500);
+    move(0, 1, 485);
 }
 
 void turn_left_slow(void)
@@ -168,8 +168,15 @@ void turn_left_slow(void)
 void turn_right(void)   // left wheel forward, right wheel back
 {
     accelerate(1,0,10000);
-    move(1, 0, 500);
+    move(1, 0, 485);
 }
+
+void turn_right_laser(void)   // left wheel forward, right wheel back
+{
+    accelerate(1,0,10000);
+    move(1, 0, 442);
+}
+
 void turn_right_slow(void)
 {
     side_move(1,0,850);
@@ -183,7 +190,7 @@ void turn_180(void)
 void pick_up_ball(void)
 {
     int delay = 0;
-    drive_forward(25);
+    drive_forward(15);
     turn_right();
     drive_forward(60);
     while (delay < 250)// wait for the ball to drop

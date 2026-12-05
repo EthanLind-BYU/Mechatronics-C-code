@@ -130,7 +130,7 @@ int main(void)
                     for (unsigned long i = 0; i < 30000; i++);
                     for (unsigned long i = 0; i < 30000; i++);
 
-                    turn_right();
+                    turn_right_laser();
                     accelerate(0,0,7500);
                     drive_backward(110);
                     state = LASER_POINTING;
@@ -170,7 +170,7 @@ int main(void)
                     for (unsigned long i = 0; i < 150; i++);
                 }
 //                servo_angle(needed_angle);
-                servo_angle(6100);
+                servo_angle(5900);
                 LASER = 1;
                 state = IDLE;
 
