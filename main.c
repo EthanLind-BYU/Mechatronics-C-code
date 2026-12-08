@@ -65,8 +65,8 @@ int main(void)
     // OC1CON2 = 0x001F;
 
     // Initialize the state
-   state = LOOKING_FOR_LINE;
-//    state = LASER_POINTING;
+    state = LOOKING_FOR_LINE;
+    // state = LASER_POINTING;
 //     state = LINE_FOLLOWING;
 //    servo_angle(0);
 //    LASER = 0;
@@ -132,9 +132,9 @@ int main(void)
 
                     turn_right_laser();
                     accelerate(0,0,7500);
-                    drive_backward(110);
+                    drive_backward(80);
                     state = LASER_POINTING;
-                    laser_sensor = LASER_DETECT;
+                    // laser_sensor = LASER_DETECT;
                     
                 }
                break;
@@ -160,17 +160,17 @@ int main(void)
             case LASER_POINTING:
                 R_DC = 0;
                 L_DC = 0;                
-                while(i < 3500){
-                    ANGLE = ANGLE - 1;
+                while(i < 20){
+                    ANGLE = ANGLE - 100;
+                    for (unsigned long i = 0; i < 60000; i++);
                     if (LASER_DETECT > laser_sensor){
                         laser_sensor = LASER_DETECT;
                         needed_angle = ANGLE;
                     }
                     i = i+1;
-                    for (unsigned long i = 0; i < 150; i++);
                 }
-//                servo_angle(needed_angle);
-                servo_angle(5900);
+                servo_angle(needed_angle);
+                // servo_angle(5900);
                 LASER = 1;
                 state = IDLE;
 

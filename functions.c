@@ -62,36 +62,63 @@ void motors_init(void)
 // counting only the left motor (OC2) is enough.
 static void move(int leftDir, int rightDir, unsigned int steps)
 {
-    LEFT_DIR = leftDir;
-    RIGHT_DIR = rightDir;
+    if (steps == 0){ // this is the stopping function to ramp down the motors to a stopped position, to use: move(0,0,0)
+        while (L_MOTOR < 65000){ // L_MOTOR and R_MOTOR always equal each other so just check one
+            // if (L_MOTOR == 0){
+            //     PWM_PERIOD += 1;
+            //     R_MOTOR = PWM_PERIOD;
+            //     R_DC = PWM_PERIOD / 2;
+            // }
+            // if(R_MOTOR == 0){
+            //     PWM_PERIOD += 1;
+            //     L_MOTOR = PWM_PERIOD;
+            //     L_DC = PWM_PERIOD / 2;
+            // }
+            PWM_PERIOD += 1;
+            R_MOTOR = PWM_PERIOD;
+            R_DC = PWM_PERIOD / 2;
+            L_MOTOR = PWM_PERIOD;
+            L_DC = PWM_PERIOD / 2;
+            if(L_MOTOR == 65000){ // deccelerate to zero
+                R_DC = 0;
+                L_DC = 0;
+            }
+            
 
-    stepsTaken = 0;
-    stepsToTake = steps;
-    moveDone = 0;
+        }
+    }
+    else{
+        LEFT_DIR = leftDir;
+        RIGHT_DIR = rightDir;
 
-    // Line following may have left the wheels at different speeds, so reset both
-    L_MOTOR = PWM_PERIOD;
-    R_MOTOR = PWM_PERIOD;
+        stepsTaken = 0;
+        stepsToTake = steps;
+        moveDone = 0;
 
-    _OC2IF = 0;
-    _OC2IE = 1;
-    L_DC = PWM_PERIOD / 2;   // 50% duty = start stepping
-    R_DC = PWM_PERIOD / 2;
+        // Line following may have left the wheels at different speeds, so reset both
+            L_MOTOR = PWM_PERIOD;
+            R_MOTOR = PWM_PERIOD;
 
-    while (!moveDone) { }    // wait for the interrupt to finish the move
-}
-static void side_move(int left, int right, unsigned int steps)
-{
-    L_MOTOR = 3000;
-    R_MOTOR = 3000;
-    if (!left){L_DC = 0;R_DC = R_MOTOR/2;}
-    if (!right){R_DC = 0;L_DC = L_MOTOR/2;}
-    _OC2IF = 0;
-    _OC2IE = 1;
-    stepsTaken = 0;
-    stepsToTake = steps;
-    moveDone = 0;
-    while (!moveDone) { }    // wait for the interrupt to finish the move
+        _OC2IF = 0;
+        _OC2IE = 1;
+        L_DC = PWM_PERIOD / 2;   // 50% duty = start stepping
+        R_DC = PWM_PERIOD / 2;
+
+        while (!moveDone) { }    // wait for the interrupt to finish the move
+    }
+    static void side_move(int left, int right, unsigned int steps)
+    {
+        L_MOTOR = 3000;
+        R_MOTOR = 3000;
+        if (!left){L_DC = 0;R_DC = R_MOTOR/2;}
+        if (!right){R_DC = 0;L_DC = L_MOTOR/2;}
+        _OC2IF = 0;
+        _OC2IE = 1;
+        stepsTaken = 0;
+        stepsToTake = steps;
+        moveDone = 0;
+        while (!moveDone) { }    // wait for the interrupt to finish the move
+        }
 }
 // Steps per inch = 200 / (pi * wheel diameter)
 // For a 3 5/8 wheel: 200 / (3.14159 * 3.625) = 17.56   <-- update when wheel is measured
@@ -190,7 +217,7 @@ void turn_180(void)
 void pick_up_ball(void)
 {
     int delay = 0;
-    drive_forward(15);
+    drive_forward(18);
     turn_right();
     drive_forward(60);
     while (delay < 250)// wait for the ball to drop
