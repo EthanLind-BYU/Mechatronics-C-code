@@ -132,7 +132,7 @@ int main(void)
 
                     turn_right_laser();
                     accelerate(0,0,7500);
-                    drive_backward(110);
+                    drive_backward(65);
                     state = LASER_POINTING;
                     laser_sensor = LASER_DETECT;
                     
@@ -147,7 +147,7 @@ int main(void)
                     state = LINE_FOLLOWING;
                 }
                 else if (QRDL <= THRESHOLD && QRDM <= THRESHOLD && QRDR <= THRESHOLD && RIGHT_WALL == 0) {// checks for the start of the line 
-                    drive_forward(12); // align the line from the qrd sensors to wheel "axle"
+                    drive_forward(10); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
                     accelerate(1,1,5000); // set both wheels forward again
                     state = LINE_FOLLOWING;
