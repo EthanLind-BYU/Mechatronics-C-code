@@ -174,7 +174,7 @@ void turn_right(void)   // left wheel forward, right wheel back
 void turn_right_laser(void)   // left wheel forward, right wheel back
 {
     accelerate(1,0,10000);
-    move(1, 0, 442);
+    move(1, 0, 420);
 }
 
 void turn_right_slow(void)
