@@ -94,7 +94,7 @@ int main(void)
 //                if (QRDL > THRESHOLD && QRDR > THRESHOLD && QRDM > THRESHOLD)
                if (!LAND_SENSOR)
                 {
-                    move(1,1,140); // align the line from the qrd sensors to wheel "axle"
+                    move(1,1,165); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
 //                   turn_left_slow(); // just testing this 
                     drive_forward(1); // set both wheels forward again
@@ -112,12 +112,12 @@ int main(void)
                     canyon_navigated = 1;
                   }
         
-               if (SAMPLE_SCAN > 2300 && !ball_recieved) 
+               if (SAMPLE_SCAN > 2300 && !ball_recieved) // Ball Pick Up
                    {
                    pick_up_ball();
                    ball_recieved = 1;
                    }
-                if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped &&ball_recieved){
+                if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped &&ball_recieved){ // Ball Drop Off
                     ball_drop(qrdb);
                     ball_dropped = 1;
                 }

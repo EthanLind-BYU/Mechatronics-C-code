@@ -13,11 +13,11 @@
 //static unsigned int RIGHT_SLOW = 42000 + 400;
 
 static unsigned int LEFT_FAST = 3000;// Max speed PWM was 3000
-static unsigned int LEFT_MEDIUM = 7000;
+static unsigned int LEFT_MEDIUM = 12000;
 static unsigned int LEFT_SLOW = 35000;
 
 static unsigned int RIGHT_FAST = 3000;// Max speed PWM was 3000
-static unsigned int RIGHT_MEDIUM = 7000;
+static unsigned int RIGHT_MEDIUM = 12000;
 static unsigned int RIGHT_SLOW = 35000;
 
 enum {STRAIGHT, SLOW_RIGHT, FAST_RIGHT, SLOW_LEFT, FAST_LEFT, STOP};

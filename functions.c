@@ -209,7 +209,7 @@ void turn_left(void)    // left wheel back, right wheel forward
 {
     // accelerate(0,1,10000);
     move(0,0,0);
-    move(0, 1, 485);
+    move(0, 1, 430);
 
 }
 
@@ -222,7 +222,7 @@ void turn_right(void)   // left wheel forward, right wheel back
 {
     // accelerate(1,0,10000);
     move(0,0,0);
-    move(1, 0, 485);
+    move(1, 0, 430);
 }
 
 void turn_right_laser(void)   // left wheel forward, right wheel back
