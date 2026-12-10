@@ -94,10 +94,10 @@ int main(void)
 //                if (QRDL > THRESHOLD && QRDR > THRESHOLD && QRDM > THRESHOLD)
                if (!LAND_SENSOR)
                 {
-                    drive_forward(8); // align the line from the qrd sensors to wheel "axle"
+                    move(1,1,165); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
 //                   turn_left_slow(); // just testing this 
-                    accelerate(1,1,7500); // set both wheels forward again
+                    drive_forward(1); // set both wheels forward again
                     state = LINE_FOLLOWING;
                 }
                 break;
@@ -112,12 +112,12 @@ int main(void)
                     canyon_navigated = 1;
                   }
         
-               if (SAMPLE_SCAN > 2300 && !ball_recieved) 
+               if (SAMPLE_SCAN > 2300 && !ball_recieved) // Ball Pick Up
                    {
                    pick_up_ball();
                    ball_recieved = 1;
                    }
-                if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped &&ball_recieved){
+                if (!RIGHT_WALL && !LEFT_WALL && !ball_dropped &&ball_recieved){ // Ball Drop Off
                     ball_drop(qrdb);
                     ball_dropped = 1;
                 }
@@ -132,7 +132,7 @@ int main(void)
 
                     turn_right_laser();
                     accelerate(0,0,7500);
-                    drive_backward(110);
+                    drive_backward(65);
                     state = LASER_POINTING;
                     laser_sensor = LASER_DETECT;
                     
@@ -147,7 +147,7 @@ int main(void)
                     state = LINE_FOLLOWING;
                 }
                 else if (QRDL <= THRESHOLD && QRDM <= THRESHOLD && QRDR <= THRESHOLD && RIGHT_WALL == 0) {// checks for the start of the line 
-                    drive_forward(12); // align the line from the qrd sensors to wheel "axle"
+                    drive_forward(10); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
                     accelerate(1,1,5000); // set both wheels forward again
                     state = LINE_FOLLOWING;
