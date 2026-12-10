@@ -90,6 +90,7 @@ int main(void)
                 // R_MOTOR = 7500;
                 // L_DC = L_MOTOR/2;
                 // R_DC = R_MOTOR/2;
+               drive_forward(1);
                line_follow_check();
 //                if (QRDL > THRESHOLD && QRDR > THRESHOLD && QRDM > THRESHOLD)
                if (!LAND_SENSOR)
@@ -121,7 +122,7 @@ int main(void)
                     ball_drop(qrdb);
                     ball_dropped = 1;
                 }
-                if (!LAND_SENSOR && ball_dropped && canyon_navigated)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
+                if (!LAND_SENSOR && ball_dropped && canyon_navigated && QRDM < THRESHOLD)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
                 {
                     R_DC = 0;
                     L_DC = 0;
@@ -132,7 +133,7 @@ int main(void)
 
                     turn_right_laser();
                     accelerate(0,0,7500);
-                    drive_backward(65);
+                    drive_backward(75);
                     state = LASER_POINTING;
                     laser_sensor = LASER_DETECT;
                     
@@ -141,13 +142,13 @@ int main(void)
 
             case CANYON:
                 if (QRDL <= THRESHOLD && QRDM <= THRESHOLD && QRDR <= THRESHOLD && LEFT_WALL == 0) {// checks for the start of the line 
-                    drive_forward(12); // align the line from the qrd sensors to wheel "axle"
+                    move(1,1,12*17.56); // align the line from the qrd sensors to wheel "axle"
                     turn_right();
                     accelerate(1,1,5000); // set both wheels forward again
                     state = LINE_FOLLOWING;
                 }
                 else if (QRDL <= THRESHOLD && QRDM <= THRESHOLD && QRDR <= THRESHOLD && RIGHT_WALL == 0) {// checks for the start of the line 
-                    drive_forward(10); // align the line from the qrd sensors to wheel "axle"
+                    move(1,1,12*17.56); // align the line from the qrd sensors to wheel "axle"
                     turn_left();
                     accelerate(1,1,5000); // set both wheels forward again
                     state = LINE_FOLLOWING;
@@ -175,6 +176,7 @@ int main(void)
                 }
 //                servo_angle(needed_angle);
                 servo_angle(needed_angle);
+                for (unsigned long i = 0; i < 60000; i++);
                 LASER = 1;
                 state = IDLE;
 

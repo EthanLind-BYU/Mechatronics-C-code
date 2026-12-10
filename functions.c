@@ -228,7 +228,7 @@ void turn_right(void)   // left wheel forward, right wheel back
 void turn_right_laser(void)   // left wheel forward, right wheel back
 {
     accelerate(1,0,10000);
-    move(1, 0, 420);
+    move(1, 0, 435);
 }
 
 void turn_right_slow(void)
@@ -245,7 +245,7 @@ void turn_180(void)
 void pick_up_ball(void)
 {
     int delay = 0;
-    drive_forward(15);
+    move(1,1,10.5*17.56);
     turn_right();
     drive_forward(60);
     while (delay < 250)// wait for the ball to drop (we should decrease this time)
@@ -282,6 +282,7 @@ void ball_drop(int qrdb){
 
 //        servo_angle = 6000 //in case we need to set it to be lower again for the purpose of the laser.
         turn_right();
+        drive_forward(1);
     }
     else{
         turn_right();// this will set the back over the left basket
@@ -294,6 +295,7 @@ void ball_drop(int qrdb){
         }
         servo_angle(7500);    
         turn_left();
+        drive_forward(1);
     }
     accelerate(1,1,0);
 }
