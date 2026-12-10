@@ -159,8 +159,12 @@ int main(void)
 
             case LASER_POINTING:
                 R_DC = 0;
-                L_DC = 0;                
-                while(i < 3500){
+                L_DC = 0;
+                _TRISB4 = 0;   // Pin 9,  Left DIR
+                _TRISA4 = 0;   // Pin 10, Right DIR
+                _TRISB0 = 0;   // Pin 4,  OC2 PWM  Left STEP
+                _TRISB1 = 0;   // Pin 5,  OC3 PWM  Right STEP                
+                while(i < 2500){
                     ANGLE = ANGLE - 1;
                     if (LASER_DETECT > laser_sensor){
                         laser_sensor = LASER_DETECT;
@@ -170,7 +174,7 @@ int main(void)
                     for (unsigned long i = 0; i < 150; i++);
                 }
 //                servo_angle(needed_angle);
-                servo_angle(5900);
+                servo_angle(needed_angle);
                 LASER = 1;
                 state = IDLE;
 
