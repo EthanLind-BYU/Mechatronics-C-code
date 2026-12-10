@@ -79,8 +79,8 @@ int main(void)
 //    int laser_found = 0;
 //    for (unsigned long i = 0; i < 300000; i++); What is this for??
     int needed_angle = 0;
+    int line_found = 0; // variable for finding the line when leaving the lander
     int i = 0;
-
     
     while (1) {
         switch (state){
@@ -90,7 +90,10 @@ int main(void)
                 // R_MOTOR = 7500;
                 // L_DC = L_MOTOR/2;
                 // R_DC = R_MOTOR/2;
-               drive_forward(1);
+               if (line_found == 0){
+                move(1,1,20);
+                line_found = 1;
+                }
                line_follow_check();
 //                if (QRDL > THRESHOLD && QRDR > THRESHOLD && QRDM > THRESHOLD)
                if (!LAND_SENSOR)
@@ -124,12 +127,10 @@ int main(void)
                 }
                 if (!LAND_SENSOR && ball_dropped && canyon_navigated && QRDM < THRESHOLD)//an idea we could add if necessary, have it report when each task is complete, so that if it misreads it knows if the ball has been dropped and the canyon has happened.
                 {
-                    R_DC = 0;
-                    L_DC = 0;
-                    drive_forward(7);
-                    for (unsigned long i = 0; i < 30000; i++);
-                    for (unsigned long i = 0; i < 30000; i++);
-                    for (unsigned long i = 0; i < 30000; i++);
+                    move(1,1,7*17.56);
+                    // for (unsigned long i = 0; i < 30000; i++);
+                    // for (unsigned long i = 0; i < 30000; i++);
+                    // for (unsigned long i = 0; i < 30000; i++);
 
                     turn_right_laser();
                     accelerate(0,0,7500);
@@ -164,7 +165,9 @@ int main(void)
                 _TRISB4 = 0;   // Pin 9,  Left DIR
                 _TRISA4 = 0;   // Pin 10, Right DIR
                 _TRISB0 = 0;   // Pin 4,  OC2 PWM  Left STEP
-                _TRISB1 = 0;   // Pin 5,  OC3 PWM  Right STEP                
+                _TRISB1 = 0;   // Pin 5,  OC3 PWM  Right STEP  
+                OC2CON1bits.OCM = 0;
+                OC3CON1bits.OCM = 0;
                 while(i < 2500){
                     ANGLE = ANGLE - 1;
                     if (LASER_DETECT > laser_sensor){

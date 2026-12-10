@@ -12,11 +12,11 @@
 //static unsigned int RIGHT_MEDIUM = 3500;
 //static unsigned int RIGHT_SLOW = 42000 + 400;
 
-static unsigned int LEFT_FAST = 2900;// Max speed PWM was 3000
+static unsigned int LEFT_FAST = 2700;// Max speed PWM was 3000
 static unsigned int LEFT_MEDIUM = 7000;
 static unsigned int LEFT_SLOW = 35000;
 
-static unsigned int RIGHT_FAST = 2900;// Max speed PWM was 3000
+static unsigned int RIGHT_FAST = 2700;// Max speed PWM was 3000
 static unsigned int RIGHT_MEDIUM = 7000;
 static unsigned int RIGHT_SLOW = 35000;
 

@@ -65,17 +65,7 @@ void move(int leftDir, int rightDir, unsigned int steps)
     if (steps == 0){ // this is the stopping function to ramp down the motors to a stopped position, to use: move(0,0,0)
         int PWM = PWM_PERIOD;
         while (L_MOTOR < 65000){ // L_MOTOR and R_MOTOR always equal each other so just check one
-            // if (L_MOTOR == 0){
-            //     PWM_PERIOD += 1;
-            //     R_MOTOR = PWM_PERIOD;
-            //     R_DC = PWM_PERIOD / 2;
-            // }
-            // if(R_MOTOR == 0){
-            //     PWM_PERIOD += 1;
-            //     L_MOTOR = PWM_PERIOD;
-            //     L_DC = PWM_PERIOD / 2;
-            // }
-            PWM += 2;
+            PWM += 1;
             R_MOTOR = PWM;
             R_DC = PWM / 2;
             L_MOTOR = PWM;
@@ -91,17 +81,7 @@ void move(int leftDir, int rightDir, unsigned int steps)
         RIGHT_DIR = rightDir;
         int PWM = L_MOTOR;
         while (L_MOTOR > PWM_PERIOD){ // L_MOTOR and R_MOTOR always equal each other so just check one
-            // if (L_MOTOR == 0){
-            //     PWM_PERIOD += 1;
-            //     R_MOTOR = PWM_PERIOD;
-            //     R_DC = PWM_PERIOD / 2;
-            // }
-            // if(R_MOTOR == 0){
-            //     PWM_PERIOD += 1;
-            //     L_MOTOR = PWM_PERIOD;
-            //     L_DC = PWM_PERIOD / 2;
-            // }
-            PWM -= 2;
+            PWM -= 1;
             R_MOTOR = PWM;
             R_DC = PWM / 2;
             L_MOTOR = PWM;
@@ -132,8 +112,8 @@ static void side_move(int left, int right, unsigned int steps)
 {
     L_MOTOR = 3000;
     R_MOTOR = 3000;
-    if (!left){L_DC = 0;R_DC = R_MOTOR/2;}
-    if (!right){R_DC = 0;L_DC = L_MOTOR/2;}
+    if (!left){L_DC = 0;R_DC = R_MOTOR/2;} // turn left
+    if (!right){R_DC = 0;L_DC = L_MOTOR/2;} // turn right
     _OC2IF = 0;
     _OC2IE = 1;
     stepsTaken = 0;
@@ -209,31 +189,32 @@ void turn_left(void)    // left wheel back, right wheel forward
 {
     // accelerate(0,1,10000);
     move(0,0,0);
-    move(0, 1, 430);
+    move(0, 1, 380);
 
 }
 
 void turn_left_slow(void)
 {
-    side_move(0,1,800);
+    side_move(0,1,830);
 }
 
 void turn_right(void)   // left wheel forward, right wheel back
 {
     // accelerate(1,0,10000);
     move(0,0,0);
-    move(1, 0, 430);
+    move(1, 0, 380); // less than turn_left
 }
 
 void turn_right_laser(void)   // left wheel forward, right wheel back
 {
-    accelerate(1,0,10000);
-    move(1, 0, 435);
+    move(0,0,0);
+    move(1, 0, 380);
 }
 
 void turn_right_slow(void)
 {
-    side_move(1,0,850);
+    side_move(1,0,835);
+
 }
 
 void turn_180(void) 
@@ -245,7 +226,7 @@ void turn_180(void)
 void pick_up_ball(void)
 {
     int delay = 0;
-    move(1,1,10.5*17.56);
+    move(1, 1, (15.5 * 17.56));
     turn_right();
     drive_forward(60);
     while (delay < 250)// wait for the ball to drop (we should decrease this time)
